@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#2337e0">
+<title>셔플댄스 연습장</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+  <header>
+    <h1>셔플댄스 연습장</h1>
+    <p>동작을 누르면 멈출 때까지 반복됩니다</p>
+  </header>
+  <nav id="tabs" aria-label="영상 고르기"></nav>
+  <section id="steps" aria-label="동작 고르기"></section>
+  <div class="tools">
+    <button id="ready"></button>
+    <button id="toEdit">구간 만들기·고치기</button>
+    <button id="share">구간을 링크로 보내기</button>
+  </div>
+  <footer>
+    이 페이지는 유튜브 플레이어를 사용하며, 따로 모으는 정보는 없습니다. 만든 구간은 이 휴대폰에만 저장됩니다.
+    <a href="https://www.youtube.com/t/terms">유튜브 약관</a>
+    <a href="https://policies.google.com/privacy?hl=ko">구글 개인정보처리방침</a>
+  </footer>
+</main>
+
+<main id="stage" hidden>
+  <div id="screen"><div id="frame"></div></div>
+
+  <section id="play" class="panel">
+    <div class="now">
+      <h2 id="name"></h2>
+      <p id="state" role="status"></p>
+    </div>
+    <div class="pad">
+      <button id="prev">이전 동작</button>
+      <button id="next">다음 동작</button>
+      <button id="speed"></button>
+      <button id="join"></button>
+      <button id="toggle" class="main">멈춤</button>
+      <button id="back">동작 목록</button>
+    </div>
+  </section>
+
+  <section id="edit" class="panel" hidden>
+    <div id="form">
+      <p class="hint">영상을 틀고, 원하는 곳에서 누르세요</p>
+      <div class="mark"><button id="setA">여기부터</button><button class="nudge" data-k="1" data-d="-0.5" aria-label="시작 0.5초 앞으로">−</button><output id="a"></output><button class="nudge" data-k="1" data-d="0.5" aria-label="시작 0.5초 뒤로">+</button></div>
+      <div class="mark"><button id="setB">여기까지</button><button class="nudge" data-k="2" data-d="-0.5" aria-label="끝 0.5초 앞으로">−</button><output id="b"></output><button class="nudge" data-k="2" data-d="0.5" aria-label="끝 0.5초 뒤로">+</button></div>
+      <label for="segName">동작 이름</label>
+      <input id="segName" maxlength="30" autocomplete="off" placeholder="예: 찰스턴 왼발">
+      <p id="warn" role="alert"></p>
+      <div class="row"><button id="test">반복해 보기</button><button id="save" class="main">저장</button></div>
+    </div>
+    <h3>저장된 구간</h3>
+    <ul id="list"></ul>
+    <div class="row"><button id="reset">처음 구간으로 되돌리기</button><button id="editBack">동작 목록</button></div>
+  </section>
+</main>
+
+<dialog id="ask"><p id="askText"></p><div class="row"><button id="askNo">취소</button><button id="askYes" class="main">확인</button></div></dialog>
+
+<script src="steps.js"></script>
+<script src="loop.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

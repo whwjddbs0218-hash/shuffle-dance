@@ -1,0 +1,90 @@
+:root{--blue:#2337e0;--deep:#101432;--hot:#ff4f2e;--ink:#12142b;--line:#c9cdea;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:18px/1.45 "Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+button{min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--hot);outline-offset:2px}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.4}
+.main{background:var(--hot);border-color:var(--hot);color:#12142b}
+h1,h2,h3,p{margin:0}
+
+header{background:var(--blue);color:#fff;padding:22px 18px 18px}
+h1{font-size:34px;line-height:1.1;font-weight:900}
+header p{margin-top:6px;font-size:19px}
+#tabs{background:var(--blue);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 18px 18px}
+#tabs button{background:transparent;color:#fff;border-color:#8f9bff;font-size:17px;line-height:1.25}
+#tabs [aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+#steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;padding:18px}
+#steps button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px;text-align:left;font-size:21px;line-height:1.25}
+#steps span{flex:none;font-size:16px;font-weight:500;color:#4b5078}
+#steps #last{grid-column:1/-1;background:var(--hot);border-color:var(--hot);justify-content:flex-start;flex-wrap:wrap;gap:2px 12px}
+#last span{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 18px}
+.tools button{flex:1 1 220px}
+footer{padding:16px 18px 28px;font-size:14px;color:#4b5078;border-top:1px solid var(--line)}
+footer a{color:var(--blue);margin-right:10px;display:inline-block}
+
+#stage{background:var(--deep);color:#fff;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#screen{display:grid;place-items:center;background:#000}
+#frame{width:100%;aspect-ratio:16/9;min-height:200px}
+.tall #frame{width:auto;height:52dvh;aspect-ratio:9/16}
+#frame iframe{display:block;width:100%;height:100%;border:0}
+.panel{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.now{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:4px}
+#name{font-size:28px;line-height:1.2;font-weight:900}
+#state{font-size:21px;min-height:1.45em}
+#state.big{font-size:84px;line-height:1;font-weight:900;color:#ffd23f}
+.pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panel button{background:#262c63;border-color:#4d56a8;color:#fff;min-height:62px;font-size:20px;line-height:1.2}
+.panel .main{background:var(--hot);border-color:var(--hot);color:#12142b}
+
+.pad small,.pad strong{display:block}
+.pad small{font-size:.72em;font-weight:500}
+
+#edit button{min-height:48px;font-size:18px}
+#form{display:grid;gap:10px}
+.mark{display:grid;grid-template-columns:minmax(0,1fr) 48px 74px 48px;gap:6px;align-items:center}
+.mark output{text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+#edit .nudge{padding:0;font-size:24px}
+#segName{width:100%;min-height:50px;padding:8px 12px;border:2px solid #4d56a8;border-radius:12px;background:#fff;color:var(--ink)}
+#warn:empty{display:none}#warn{color:#ffd23f;font-weight:700}
+.row{display:flex;gap:10px}.row button{flex:1}
+h3{font-size:20px;margin-top:8px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-bottom:1px solid #353c7c;padding-bottom:8px}
+#list small{display:block;font-size:15px;color:#c3c8ff}
+
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(440px,92vw);font-size:20px;color:var(--ink)}
+dialog::backdrop{background:#101432cc}
+dialog .row{margin-top:18px}#askText{white-space:pre-line}
+
+@media(orientation:landscape){
+  #tabs{grid-template-columns:repeat(4,minmax(0,1fr));padding:0 14px 12px}
+  #tabs button{min-height:46px;padding:4px 8px;font-size:16px;line-height:1.15}
+  header{padding:10px 14px 8px}
+  h1{font-size:23px}
+  header p{display:none}
+  #steps{padding:12px 14px;gap:8px}
+  #steps button{min-height:56px}
+  #stage{grid-template-rows:none;grid-template-columns:minmax(0,1fr) clamp(250px,31vw,460px)}
+  #frame{width:min(100%,calc(100dvh*16/9))}
+  .tall #frame{height:100dvh;width:auto}
+  .panel{padding:10px;gap:8px}
+  .mark{grid-template-columns:48px minmax(0,1fr) 48px}
+  .mark button:first-child{grid-column:1/-1}
+  #name{font-size:min(clamp(23px,2.6vw,40px),6.6dvh)}
+  #state{font-size:clamp(19px,2vw,30px)}
+  #state.big{font-size:min(clamp(76px,10vw,150px),20dvh)}
+  .pad{gap:8px}
+  .pad button{min-height:clamp(50px,14dvh,96px);font-size:clamp(18px,1.9vw,28px);padding:4px 8px}
+}
+@media(orientation:landscape) and (max-height:380px){
+  .panel{padding:6px 8px;gap:4px}
+  .pad{gap:6px}
+  .pad button{min-height:46px;font-size:17px;line-height:1.1;padding:2px 6px}
+  #name{font-size:19px;line-height:1.15}
+  #state.big{font-size:19dvh}
+}
